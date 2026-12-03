@@ -23,50 +23,18 @@ h1 {
   text-align: center;
 }
 
-.marquee {
-  overflow: hidden;
-  white-space: nowrap;
-  /* Room for the hover glow to spread without being clipped; margins cancel it out so layout is unchanged. */
-  padding-block: 0.8rem;
-  margin-block: calc(0.67em - 0.8rem) calc(1rem - 0.8rem);
-}
-
-.marquee-item {
+.site-title {
+  margin-top: 0.67em;
   transition: color 0.3s ease, text-shadow 0.3s ease;
 }
 
-.marquee:hover .marquee-item {
+.site-title:hover {
   color: #f5ecff;
   text-shadow:
     0 0 4px #fff,
     0 0 12px #d8b4fe,
     0 0 24px #a855f7,
     0 0 44px #a855f7;
-}
-
-.marquee-track {
-  display: flex;
-  width: max-content;
-  animation: marquee-scroll 40s linear infinite;
-}
-
-.marquee-group {
-  display: flex;
-  flex-shrink: 0;
-}
-
-.marquee-item {
-  padding-right: 60px;
-}
-
-@keyframes marquee-scroll {
-  to { transform: translateX(-50%); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .marquee-track { animation: none; width: auto; display: block; }
-  .marquee-group:nth-child(n + 2), .marquee-item:nth-child(n + 2) { display: none; }
-  .marquee-item { padding-right: 0; }
 }
 
 h2 {
@@ -433,6 +401,10 @@ table.season td:last-child {
 @media (max-width: 700px) {
   #root {
     padding: 1.25rem 0.75rem;
+  }
+
+  h1 {
+    font-size: 1.3rem;
   }
 
   table th,
@@ -890,4 +862,70 @@ tr:hover td {
 
 .table-pager .gw-pill:disabled:hover {
   border-color: #334155;
+}
+
+.fixture-day h3 {
+  margin: 1.2rem 0 0.4rem;
+  color: #94a3b8;
+  font-size: 0.8rem;
+  font-weight: 400;
+}
+
+.fixture-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fixture {
+  display: grid;
+  grid-template-columns: 1fr 5.5rem 1fr;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.45rem 0.6rem;
+  border-bottom: 1px solid #1e293b;
+  font-size: 0.9rem;
+}
+
+.fixture-home {
+  text-align: right;
+}
+
+.fixture-mid {
+  color: #94a3b8;
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+.fixture-score {
+  color: #fff;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+@media (max-width: 700px) {
+  .fixture {
+    grid-template-columns: 1fr 4.5rem 1fr;
+    gap: 0.4rem;
+    padding-inline: 0.2rem;
+    font-size: 0.8rem;
+  }
+}
+
+.gw-select {
+  margin-bottom: 0.5rem;
+  padding: 0.4rem 0.8rem;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  background: #1e293b;
+  color: #cbd5e1;
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.gw-select:hover,
+.gw-select:focus-visible {
+  border-color: #c3a6f7;
+  outline: none;
 }

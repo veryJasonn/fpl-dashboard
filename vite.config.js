@@ -6,6 +6,7 @@ import react from '@vitejs/plugin-react'
 // production — this plugin is never used there.
 function fplApiDevPlugin() {
   const routes = [
+    { pattern: /^\/api\/fixtures\/?$/, modulePath: './api/fixtures.js' },
     {
       pattern: /^\/api\/leagues-classic\/(\d+)\/overview\/?$/,
       modulePath: './api/leagues-classic/[id]/overview.js',
@@ -27,7 +28,7 @@ function fplApiDevPlugin() {
           return
         }
 
-        req.query = { ...Object.fromEntries(url.searchParams), id: url.pathname.match(route.pattern)[1] }
+        req.query = { ...Object.fromEntries(url.searchParams), id: url.pathname.match(route.pattern)[1] ?? undefined }
         res.status = (code) => {
           res.statusCode = code
           return res

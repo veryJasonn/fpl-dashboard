@@ -4,6 +4,7 @@ import LiveDot from './LiveDot.jsx'
 import LatestScores from './LatestScores.jsx'
 import TeamSheets from './TeamSheets.jsx'
 import Awards from './Awards.jsx'
+import Fixtures from './Fixtures.jsx'
 import Countdown from './Countdown.jsx'
 import { fetchJson } from './fetchJson.js'
 import GwPicker from './GwPicker.jsx'
@@ -252,17 +253,7 @@ export default function App() {
 
   return (
     <>
-      <h1 className="marquee" aria-label={title}>
-        <span className="marquee-track" aria-hidden="true">
-          {[0, 1].map((group) => (
-            <span key={group} className="marquee-group">
-              {[0, 1, 2].map((copy) => (
-                <span key={copy} className="marquee-item">{title}</span>
-              ))}
-            </span>
-          ))}
-        </span>
-      </h1>
+      <h1 className="site-title">{title}</h1>
       {meta && <Countdown events={meta.events} />}
       {rows && (
         <LatestScores
@@ -510,6 +501,8 @@ export default function App() {
           colors={colors}
         />
       )}
+
+      {rows && <Fixtures currentGw={latestGw} liveGw={liveGw} />}
 
       {rows && <Awards awards={awardList} colors={colors} />}
     </>
